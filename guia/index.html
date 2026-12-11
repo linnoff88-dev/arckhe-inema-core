@@ -1,20 +1,21 @@
 <!DOCTYPE html>
 <!--
-  Guia (PT) do INEMA Core: proposta de núcleo comum para agentes de IA. Fonte: docs/inema-core-arquitetura.pdf.
+  Guia (PT) do ARCKHÉ AI Core: proposta de núcleo comum para agentes de IA. Fonte: docs/arckhe-core-arquitetura.pdf.
   Versões: en/ e es/. Parte técnica (kit, motor de exemplo, testes) no README e no PLAYBOOK.md.
 -->
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INEMA Core — seus agentes são ilhas, um núcleo liga todos</title>
-<meta name="description" content="Guia grátis do INEMA para pensar e construir um núcleo comum para seus agentes de IA: 4 tipos de agente, skills, motores sem IA, pasta por trabalho e um ciclo que transforma erro em melhoria testada.">
-<meta property="og:title" content="INEMA Core — um núcleo comum para seus agentes de IA">
-<meta property="og:description" content="Seus agentes são ilhas. Um núcleo liga todos. Cada erro vira melhoria. Guia grátis no inema.club, direto na internet.">
-<meta property="og:image" content="https://inematds.github.io/inema-core/guia/assets/banner.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/inema-core/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/inema-core/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/inema-core/guia/es/">
+<title>ARCKHÉ AI Core — seus agentes são ilhas, um núcleo liga todos</title>
+<meta name="description" content="Guia grátis do ARCKHÉ AI para pensar e construir um núcleo comum para seus agentes de IA: 4 tipos de agente, skills, motores sem IA, pasta por trabalho e um ciclo que transforma erro em melhoria testada.">
+<meta property="og:title" content="ARCKHÉ AI Core — um núcleo comum para seus agentes de IA">
+<meta property="og:description" content="Seus agentes são ilhas. Um núcleo liga todos. Cada erro vira melhoria. Guia grátis no arckhe, direto na internet.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-arckhe-core/arckhe-core/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-arckhe-core/arckhe-core/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-arckhe-core/arckhe-core/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-arckhe-core/arckhe-core/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,19 +23,19 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
-    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
-    --link:#FACC15; --foco:#FACC15;
-    --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1;
+    --fill:#6C67BD; --tinta:#0a0a14;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#6C67BD;                      /* amarelo como letra: só no escuro */
+    --link:#6C67BD; --foco:#6C67BD;
+    --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309;
+    --amb-t:#1a1a22; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   *{box-sizing:border-box}
@@ -44,7 +45,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -56,7 +57,7 @@
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .lang{display:inline-flex;gap:2px}
   .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
   .lang a.on{color:var(--txt);background:var(--bg2)}
@@ -65,11 +66,11 @@
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
   .hero h1{letter-spacing:-.03em}
   .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
-  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  body.light .nome{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .25em}
   .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -162,7 +163,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -199,7 +200,7 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
   .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
@@ -281,12 +282,12 @@
   .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
   .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
   .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
-  body.light .ping{fill:#854d0e}
-  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  body.light .ping{fill:#6C67BD}
+  .tok{fill:var(--amb)} body.light .tok{fill:#6C67BD}
   .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
   .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
-  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
-  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  :root{--amb:#6C67BD;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#6C67BD;--bad:#A83426;--nd:#ffffff;--ndon:#6C67BD}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
   .h-top{grid-area:top}.h-bot{grid-area:bot}
   .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -353,7 +354,7 @@
   .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
   @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
 
-  /* ===== INEMA Core ===== */
+  /* ===== ARCKHÉ AI Core ===== */
   .manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}
   .hero .f2,.hero .f1{align-self:start}
   .sub + .sub{margin-top:10px}
@@ -443,9 +444,7 @@
 
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-inema-core" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Seções">
     <a href="#modulos">6 módulos</a><a href="#importantes">Questões</a><a href="#pense">Pense o seu</a><a href="#projetos">Projetos</a><a href="#comecar">Na prática</a>
@@ -461,22 +460,22 @@
 <header class="hero" id="top"><div class="wrap">
   <div class="h-top">
     <h1>
-      <span class="marcao"><span class="vigia">INEMA Core</span> <span class="esp">um núcleo para seus bots de IA</span></span><span class="vh">: </span>
+      <span class="marcao"><span class="vigia">ARCKHÉ AI Core</span> <span class="esp">um núcleo para seus bots de IA</span></span><span class="vh">: </span>
       <span class="manchete"><span class="l">Seus agentes são ilhas.</span> <span class="l">Um núcleo liga todos.</span> <span class="l"><em>Cada erro vira melhoria.</em></span></span>
     </h1>
-    <p class="lead">Suas automações de IA quebram cada uma de um jeito, e o que uma aprende a outra não usa. O INEMA Core propõe um núcleo comum para todos os seus bots e agentes: poucos tipos de agente, muitas skills, scripts para o que se repete e um ciclo que testa cada melhoria. Este guia ajuda você a desenhar o seu.</p>
+    <p class="lead">Suas automações de IA quebram cada uma de um jeito, e o que uma aprende a outra não usa. O ARCKHÉ AI Core propõe um núcleo comum para todos os seus bots e agentes: poucos tipos de agente, muitas skills, scripts para o que se repete e um ciclo que testa cada melhoria. Este guia ajuda você a desenhar o seu.</p>
   </div>
-  <figure class="f2"><img src="assets/banner.jpg" alt="INEMA Core: um núcleo comum para seus agentes de IA" width="1400" height="788"></figure>
+  <figure class="f2"><img src="assets/banner.jpg" alt="ARCKHÉ AI Core: um núcleo comum para seus agentes de IA" width="1400" height="788"></figure>
   <div class="h-bot">
     <div class="cta">
       <a class="btn" href="#comecar">Copiar o pedido e começar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-      <a class="btn ghost" href="../docs/inema-core-arquitetura.pdf" target="_blank" rel="noopener">
+      <a class="btn ghost" href="../docs/arckhe-core-arquitetura.pdf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Ler o PDF original</a>
     </div>
     <ul class="fatos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guia grátis e aberto. Você lê, pensa e cola um pedido na sua IA.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Parte de 17 projetos e métodos da INEMA, cada um com link aberto.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Parte de 17 projetos e métodos da ARCKHÉ AI, cada um com link aberto.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>É uma proposta de arquitetura, não um programa pronto para instalar.</span></li>
     </ul>
   </div>
@@ -488,7 +487,7 @@
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
   <p class="kicker">Em uma frase</p>
-  <p class="frase"><strong>Você quer que seus robôs de IA trabalhem do mesmo jeito, retomem sozinhos quando algo cai e fiquem melhores a cada erro.</strong> O INEMA Core é uma proposta para isso: em vez de fundir todos os projetos num programa só, ele cria um núcleo comum que todos seguem:</p>
+  <p class="frase"><strong>Você quer que seus robôs de IA trabalhem do mesmo jeito, retomem sozinhos quando algo cai e fiquem melhores a cada erro.</strong> O ARCKHÉ AI Core é uma proposta para isso: em vez de fundir todos os projetos num programa só, ele cria um núcleo comum que todos seguem:</p>
   <ul class="tres-j">
     <li><b>quatro tipos de agente</b>: planejar, executar, verificar e cultivar;</li>
     <li><b>uma biblioteca de skills</b> (instruções prontas) que qualquer agente usa;</li>
@@ -496,7 +495,7 @@
     <li><b>uma pasta por trabalho</b>, que sobrevive se a sessão cair;</li>
     <li><b>um ciclo de melhoria</b> que só aceita o que foi testado.</li>
   </ul>
-  <p class="mut">A proposta foi escrita para o ecossistema da INEMA. Aqui você usa a mesma lógica para pensar o seu. O documento original, de 11 páginas, está <a href="../docs/inema-core-arquitetura.pdf" target="_blank" rel="noopener">em PDF no projeto</a>.</p>
+  <p class="mut">A proposta foi escrita para o ecossistema da ARCKHÉ AI. Aqui você usa a mesma lógica para pensar o seu. O documento original, de 11 páginas, está <a href="../docs/arckhe-core-arquitetura.pdf" target="_blank" rel="noopener">em PDF no projeto</a>.</p>
 </div></div></section>
 
 <!-- ========== PARA QUEM ========== -->
@@ -521,7 +520,7 @@
 
 <!-- ========== COMO FUNCIONA: 7 camadas ========== -->
 <section id="passos"><div class="wrap">
-  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="INEMA Core: 7 camadas, 4 tipos de agente, 6 módulos, 17 projetos, autonomia AL3 a AL5 e roteiro em 7 passos" loading="lazy" width="1400" height="788"></figure>
+  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="ARCKHÉ AI Core: 7 camadas, 4 tipos de agente, 6 módulos, 17 projetos, autonomia AL3 a AL5 e roteiro em 7 passos" loading="lazy" width="1400" height="788"></figure>
   <hr class="risco">
   <p class="kicker">Como funciona</p>
   <h2>Sete camadas, de você até a melhoria</h2>
@@ -571,7 +570,7 @@
 <section id="modulos"><div class="wrap">
   <p class="kicker">Os 6 módulos</p>
   <h2>Seis módulos. Cada um já existe em algum projeto.</h2>
-  <p class="sub">A proposta não começa do zero: cada módulo junta projetos e métodos que a INEMA já usa. Os de produção (GitBombando, PromoAvatar3, EventosExtremosPub, RefazVideo, YT-Pub-X3) continuam como aplicações próprias. Não é preciso reescrever o que já funciona.</p>
+  <p class="sub">A proposta não começa do zero: cada módulo junta projetos e métodos que a ARCKHÉ AI já usa. Os de produção (GitBombando, PromoAvatar3, EventosExtremosPub, RefazVideo, YT-Pub-X3) continuam como aplicações próprias. Não é preciso reescrever o que já funciona.</p>
   <div class="jeitos-l">
 
     <article class="jeito-l">
@@ -592,7 +591,7 @@
         <p class="bom">Para entender o pedido e escolher quem vai pensar.</p>
         <p>Uma interface conversa com você e transforma o pedido em trabalho. Um adaptador decide qual IA atende cada etapa e passa para a alternativa declarada quando uma assinatura chega na cota.</p>
         <p class="analogia"><b>Como no dia a dia:</b> a central de táxi. A atendente entende para onde você vai; o painel mostra qual carro está livre agora e manda esse.</p>
-        <ul class="projetos-mod"><li><a href="https://inematds.github.io/openpcbotv3/guia/" target="_blank" rel="noopener">OpenPCBot</a></li><li><a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">EngineBridge</a></li></ul>
+        <ul class="projetos-mod"><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/openpcbotv3/guia/" target="_blank" rel="noopener">OpenPCBot</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/enginebridge/guia/" target="_blank" rel="noopener">EngineBridge</a></li></ul>
       </div>
     </article>
 
@@ -617,7 +616,7 @@
         <p class="bom">Para cada trabalho andar etapa por etapa, sem se perder.</p>
         <p>O motor central recebe o trabalho, segue a receita do fluxo, grava onde está a cada etapa (o checkpoint, um ponto salvo como no videogame) e decide se conclui ou continua. A proposta é aproveitar o motor do INEMACCBOT em vez de construir outro do zero.</p>
         <p class="analogia"><b>Como no dia a dia:</b> a cozinha de um restaurante. Cada pedido tem a sua comanda; o chef segue a receita; se troca o turno, a comanda diz o que já saiu.</p>
-        <ul class="projetos-mod"><li><a href="https://inematds.github.io/inemaccbot/guia/" target="_blank" rel="noopener">INEMACCBOT</a></li></ul>
+        <ul class="projetos-mod"><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/inemaccbot/guia/" target="_blank" rel="noopener">INEMACCBOT</a></li></ul>
       </div>
     </article>
 
@@ -639,7 +638,7 @@
         <p class="bom">Para o que um agente aprende valer para todos.</p>
         <p>Skills são competências escritas: pesquisar, criar pauta, escrever roteiro, revisar, publicar. Ficam numa biblioteca só, e qualquer executor autorizado usa. A IA Cultivada é o método por trás: o modelo é a semente; o que faz o sistema crescer são as condições que você cultiva em volta dele.</p>
         <p class="analogia"><b>Como no dia a dia:</b> o caderno de receitas da família. Quem acerta o ponto anota, e da próxima vez todo mundo acerta.</p>
-        <ul class="projetos-mod"><li><a href="https://inematds.github.io/iacultivada/" target="_blank" rel="noopener">IA Cultivada</a></li><li><a href="https://github.com/inematds/ia-cultivada-framework" target="_blank" rel="noopener">IA Cultivada Framework</a></li></ul>
+        <ul class="projetos-mod"><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/iacultivada/" target="_blank" rel="noopener">IA Cultivada</a></li><li><a href="https://github.com/linnoff88-dev/ia-cultivada-framework" target="_blank" rel="noopener">IA Cultivada Framework</a></li></ul>
       </div>
     </article>
 
@@ -663,7 +662,7 @@
         <p class="bom">Para cada tipo de produção virar uma receita fixa.</p>
         <p>Um workflow é a receita de um trabalho: a lista de etapas, quem faz cada uma (script, IA, conferente ou espera), quantas tentativas e quanto tempo. Quando a receita está estável, ela já é o plano: não é preciso chamar o planejador a cada execução. O diagrama ao lado é o fluxo do GitBombando, como aparece na proposta.</p>
         <p class="analogia"><b>Como no dia a dia:</b> a linha de montagem. Cada posto faz uma coisa; o inspetor fica antes da expedição; ninguém reinventa o carro a cada unidade.</p>
-        <ul class="projetos-mod"><li><a href="https://inematds.github.io/gitbombando/guia/" target="_blank" rel="noopener">GitBombando</a></li><li><a href="https://inematds.github.io/promoavatar3/guia/" target="_blank" rel="noopener">PromoAvatar3</a></li><li><a href="https://inematds.github.io/eventosextremospub/guia/" target="_blank" rel="noopener">EventosExtremosPub</a></li><li><a href="https://inematds.github.io/refazvideo/guia/" target="_blank" rel="noopener">RefazVideo</a></li><li><a href="https://inematds.github.io/yt-pub-x3/guia/" target="_blank" rel="noopener">YT-Pub-X3</a></li></ul>
+        <ul class="projetos-mod"><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/gitbombando/guia/" target="_blank" rel="noopener">GitBombando</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/promoavatar3/guia/" target="_blank" rel="noopener">PromoAvatar3</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/eventosextremospub/guia/" target="_blank" rel="noopener">EventosExtremosPub</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/refazvideo/guia/" target="_blank" rel="noopener">RefazVideo</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/yt-pub-x3/guia/" target="_blank" rel="noopener">YT-Pub-X3</a></li></ul>
       </div>
     </article>
 
@@ -684,9 +683,9 @@
         <p class="num">Módulo 5</p>
         <h3>Continuidade</h3>
         <p class="bom">Para nenhum trabalho morrer junto com a sessão.</p>
-        <p>Três métodos que a INEMA já usa: a execução longa (o agente trabalha por horas com um objetivo que tem prova de pronto), a passagem de sessão (o handoff: antes de limpar a conversa, o estado vai para um arquivo) e o vigia (um programa sem IA que espera o trabalho externo e chama uma IA nova quando fica pronto).</p>
+        <p>Três métodos que a ARCKHÉ AI já usa: a execução longa (o agente trabalha por horas com um objetivo que tem prova de pronto), a passagem de sessão (o handoff: antes de limpar a conversa, o estado vai para um arquivo) e o vigia (um programa sem IA que espera o trabalho externo e chama uma IA nova quando fica pronto).</p>
         <p class="analogia"><b>Como no dia a dia:</b> a troca de turno no hospital. Quem sai deixa o prontuário; quem chega lê e continua o tratamento, sem perguntar tudo de novo ao paciente.</p>
-        <ul class="projetos-mod"><li><a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">Execução Longa</a></li><li><a href="https://inematds.github.io/skillmanager3x/guia/" target="_blank" rel="noopener">Session Handoff</a></li><li><a href="https://inematds.github.io/espera-sem-voce/guia/" target="_blank" rel="noopener">Espera sem você e Vigia</a></li></ul>
+        <ul class="projetos-mod"><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/execucao-longa/guia/" target="_blank" rel="noopener">Execução Longa</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/skillmanager3x/guia/" target="_blank" rel="noopener">Session Handoff</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/espera-sem-voce/guia/" target="_blank" rel="noopener">Espera sem você e Vigia</a></li></ul>
       </div>
     </article>
 
@@ -710,7 +709,7 @@
         <p class="bom">Para o sistema melhorar com evidência, não com palpite.</p>
         <p>O observador conta o que deu errado, quanto custou e como ficou a qualidade. O método da IA Cultivada aponta qual competência melhorar. O LOOP-R testa a mudança contra a versão atual, e nenhuma versão pior substitui a que funciona. RSI (a IA que melhora a IA) é dar um passo além: melhorar também o próprio jeito de melhorar. A proposta pede um ciclo só, não quatro motores concorrentes.</p>
         <p class="analogia"><b>Como no dia a dia:</b> uma equipe de corrida. Telemetria em toda volta; mudança no carro só depois de provada no simulador; e o chefe de equipe assina antes.</p>
-        <ul class="projetos-mod"><li><a href="https://inematds.github.io/loop-r/guia/" target="_blank" rel="noopener">LOOP-R (e o Observador)</a></li><li><a href="https://inematds.github.io/zelador/" target="_blank" rel="noopener">Zelador</a></li><li><a href="https://inematds.github.io/sil-loop-r/guia/" target="_blank" rel="noopener">SIL Loop R</a></li><li><a href="https://inematds.github.io/rsi/guia/" target="_blank" rel="noopener">RSI</a></li></ul>
+        <ul class="projetos-mod"><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/loop-r/guia/" target="_blank" rel="noopener">LOOP-R (e o Observador)</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/zelador/" target="_blank" rel="noopener">Zelador</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/sil-loop-r/guia/" target="_blank" rel="noopener">SIL Loop R</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/rsi/guia/" target="_blank" rel="noopener">RSI</a></li></ul>
       </div>
     </article>
   </div>
@@ -814,7 +813,7 @@
     <li><strong>Quem confere a entrega, e com que critério?</strong><span>Esse é o <em>verificador</em>. Sem critério escrito, não há como aprovar.</span></li>
     <li><strong>Onde as falhas ficam anotadas hoje?</strong><span>Sem registro não há <em>observador</em>, e sem observador não há melhoria.</span></li>
     <li><strong>O que você explica de novo em todo projeto?</strong><span>Isso vira <em>skill</em> na biblioteca, escrita uma vez.</span></li>
-    <li><strong>Qual fluxo roda sempre e tem resultado fácil de conferir?</strong><span>Esse é o seu <em>primeiro</em>. Na INEMA, a proposta escolhe o GitBombando.</span></li>
+    <li><strong>Qual fluxo roda sempre e tem resultado fácil de conferir?</strong><span>Esse é o seu <em>primeiro</em>. Na ARCKHÉ AI, a proposta escolhe o GitBombando.</span></li>
   </ol>
 
   <p class="kicker-s" style="margin-top:44px">O roteiro da proposta: um fluxo primeiro, os outros depois</p>
@@ -865,7 +864,7 @@
     <div class="bloco">
       <h3>O guia não promete</h3>
       <ul class="lista">
-        <li><div><strong>Um sistema pronto para instalar.</strong><span>O INEMA Core é uma proposta. O repositório traz modelos de arquivos e um motor de exemplo para estudo.</span></div></li>
+        <li><div><strong>Um sistema pronto para instalar.</strong><span>O ARCKHÉ AI Core é uma proposta. O repositório traz modelos de arquivos e um motor de exemplo para estudo.</span></div></li>
         <li><div><strong>Juntar tudo num programa só.</strong><span>A ideia é o contrário: núcleo comum, aplicações separadas.</span></div></li>
         <li><div><strong>Economia garantida.</strong><span>O 30% / 70% é simulação. A sua conta depende dos seus fluxos.</span></div></li>
         <li><div><strong>Que tudo encaixe de primeira.</strong><span>A compatibilidade de cada motor precisa ser testada antes de migrar.</span></div></li>
@@ -889,13 +888,13 @@
       <button class="btn" id="copiar" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
     </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/inema-core (o README, o PLAYBOOK.md, a pasta kit e o PDF em docs). Depois olhe os meus projetos e me ajude a pensar a minha versão do INEMA Core, em linguagem simples: liste os trabalhos que se repetem; em cada um, separe as etapas que precisam de IA das que um script faz; diga onde o trabalho espera e quem confere a entrega; e encaixe cada projeto meu nos 6 módulos (inteligência, orquestração, conhecimento, execução, continuidade, evolução), dizendo o que já tenho e o que falta. Faça a conta de quantas etapas de IA eu evitaria. Proponha UM primeiro fluxo para padronizar (recorrente e com resultado fácil de conferir) e o nível de autonomia em que ele começa. Não instale, não mova e não mude nada antes do meu sim. Com o meu sim: crie a pasta do núcleo a partir do kit, rode o teste do motor de exemplo e escreva o workflow, as regras gerais e o primeiro estado para o fluxo escolhido.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/linnoff88-dev/arckhe-core (o README, o PLAYBOOK.md, a pasta kit e o PDF em docs). Depois olhe os meus projetos e me ajude a pensar a minha versão do ARCKHÉ AI Core, em linguagem simples: liste os trabalhos que se repetem; em cada um, separe as etapas que precisam de IA das que um script faz; diga onde o trabalho espera e quem confere a entrega; e encaixe cada projeto meu nos 6 módulos (inteligência, orquestração, conhecimento, execução, continuidade, evolução), dizendo o que já tenho e o que falta. Faça a conta de quantas etapas de IA eu evitaria. Proponha UM primeiro fluxo para padronizar (recorrente e com resultado fácil de conferir) e o nível de autonomia em que ele começa. Não instale, não mova e não mude nada antes do meu sim. Com o meu sim: crie a pasta do núcleo a partir do kit, rode o teste do motor de exemplo e escreva o workflow, as regras gerais e o primeiro estado para o fluxo escolhido.</pre>
   </div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
-    <div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Este guia e o <a href="../docs/inema-core-arquitetura.pdf" target="_blank" rel="noopener">PDF original</a> (11 páginas) são a explicação inteira. A calculadora e as sete perguntas já dão o primeiro desenho.</p></div>
-    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é um repositório com a proposta, os modelos de arquivos e um motor de exemplo. Está em <a href="https://github.com/inematds/inema-core" target="_blank" rel="noopener">github.com/inematds/inema-core</a>.</p></div>
-    <div class="bloco"><h3>É técnico?</h3><p class="mut">A estrutura de pastas, o conteúdo de cada arquivo, o motor de exemplo, os testes e o agendamento estão no <a href="https://github.com/inematds/inema-core#readme" target="_blank" rel="noopener">README</a> e no <a href="https://github.com/inematds/inema-core/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook: construir do zero</a>.</p></div>
+    <div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Este guia e o <a href="../docs/arckhe-core-arquitetura.pdf" target="_blank" rel="noopener">PDF original</a> (11 páginas) são a explicação inteira. A calculadora e as sete perguntas já dão o primeiro desenho.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é um repositório com a proposta, os modelos de arquivos e um motor de exemplo. Está em <a href="https://github.com/linnoff88-dev/arckhe-core" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-core</a>.</p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">A estrutura de pastas, o conteúdo de cada arquivo, o motor de exemplo, os testes e o agendamento estão no <a href="https://github.com/linnoff88-dev/arckhe-core#readme" target="_blank" rel="noopener">README</a> e no <a href="https://github.com/linnoff88-dev/arckhe-core/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook: construir do zero</a>.</p></div>
   </div>
 </div></div></section>
 
@@ -905,23 +904,23 @@
   <h2>As 17 peças que a proposta cita, cada uma com endereço</h2>
   <p class="sub">A seção 17 do PDF diz o destino de cada projeto na arquitetura. Abaixo, o que cada um faz hoje e onde ver. Vigia e Observador não têm repositório próprio: vivem dentro de outros projetos, indicados no cartão.</p>
   <div class="projs">
-    <article class="proj"><span class="dest">Interface cognitiva</span><h4>OpenPCBot</h4><p>Assistente pessoal no Telegram e no painel, com fila de pedidos, memória e ferramentas.</p><a href="https://inematds.github.io/openpcbotv3/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Núcleo operacional</span><h4>INEMACCBOT</h4><p>Bot de Telegram que roda fluxos de produção com fila salva, portões de aprovação e retomada.</p><a href="https://inematds.github.io/inemaccbot/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Adaptador de runtimes</span><h4>EngineBridge</h4><p>Runtime é o programa que roda a IA (Claude Code, Codex). O EngineBridge escolhe qual atende cada etapa e usa a alternativa declarada quando uma assinatura chega na cota.</p><a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Workflow comercial</span><h4>PromoAvatar3</h4><p>Três vídeos por público em vez de um: o bot escreve os textos e para para você aprovar.</p><a href="https://inematds.github.io/promoavatar3/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Workflow editorial</span><h4>GitBombando</h4><p>Todo dia, um reel com os 10 projetos que mais ganharam estrelas no GitHub, e dois carrosséis.</p><a href="https://inematds.github.io/gitbombando/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Workflow de dados</span><h4>EventosExtremosPub</h4><p>Alerta de tempo severo vira vídeo curto com mapa 3D, a partir de dados públicos.</p><a href="https://inematds.github.io/eventosextremospub/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Workflow audiovisual</span><h4>RefazVideo</h4><p>O agente refaz um vídeo de referência como explicativo seu, com prévia antes do avatar.</p><a href="https://inematds.github.io/refazvideo/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Motor de publicação</span><h4>YT-Pub-X3</h4><p>Fila única que publica no YouTube e agenda nas redes, nos horários de cada canal.</p><a href="https://inematds.github.io/yt-pub-x3/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Protocolo de execução</span><h4>Execução Longa</h4><p>O agente trabalha por horas sem perder o rumo: objetivo com prova de pronto, estado em arquivos, regras de parada.</p><a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Protocolo de transferência</span><h4>Session Handoff</h4><p>Antes de limpar a conversa, o estado vai para um arquivo; numa conversa nova, a IA retoma lendo esse arquivo. Está no skillmanager3x.</p><a href="https://inematds.github.io/skillmanager3x/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Protocolo de espera</span><h4>Espera sem você</h4><p>Três jeitos de o trabalho longo seguir sozinho: vigia, fluxo com portão e fila que retoma.</p><a href="https://inematds.github.io/espera-sem-voce/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Serviço de monitoramento</span><h4>Vigia</h4><p>Programa sem IA que confere a cada 5 minutos e chama uma IA nova quando o trabalho fica pronto. Explicado no Espera sem você.</p><a href="https://inematds.github.io/espera-sem-voce/guia/#jeitos" target="_blank" rel="noopener">Ver o vigia →</a></article>
-    <article class="proj"><span class="dest">Serviço de auditoria</span><h4>Observador</h4><p>Transforma as execuções em números (falhas, custos, qualidade), sem opinião. É um dos agentes do LOOP-R.</p><a href="https://inematds.github.io/loop-r/guia/" target="_blank" rel="noopener">Ver no LOOP-R →</a></article>
-    <article class="proj"><span class="dest">Metodologia de conhecimento</span><h4>IA Cultivada</h4><p>Modelos são cultivados, não construídos. Como aplicar a ideia na vida pessoal, no seu assistente e nos negócios.</p><a href="https://inematds.github.io/iacultivada/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Serviço de análise</span><h4>Sistemas de melhorias</h4><p>O PDF não diz quais são; aqui ligamos ao Zelador, que confere as falhas de madrugada e junta as melhorias da semana para você decidir; o SIL Loop R transforma ocorrências em aprendizados revisáveis.</p><a href="https://inematds.github.io/zelador/" target="_blank" rel="noopener">Ver o Zelador →</a></article>
-    <article class="proj"><span class="dest">Motor experimental</span><h4>LOOP-R</h4><p>Executar, medir, propor, testar: só o que for comprovado entra na próxima versão, e há sempre botão de voltar.</p><a href="https://inematds.github.io/loop-r/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
-    <article class="proj"><span class="dest">Estratégia de evolução</span><h4>RSI</h4><p>Pesquisa verificada sobre a IA que melhora a IA: o que é real, o que é exagero e como aplicar com o LOOP-R.</p><a href="https://inematds.github.io/rsi/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Interface cognitiva</span><h4>OpenPCBot</h4><p>Assistente pessoal no Telegram e no painel, com fila de pedidos, memória e ferramentas.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/openpcbotv3/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Núcleo operacional</span><h4>INEMACCBOT</h4><p>Bot de Telegram que roda fluxos de produção com fila salva, portões de aprovação e retomada.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/inemaccbot/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Adaptador de runtimes</span><h4>EngineBridge</h4><p>Runtime é o programa que roda a IA (Claude Code, Codex). O EngineBridge escolhe qual atende cada etapa e usa a alternativa declarada quando uma assinatura chega na cota.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/enginebridge/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Workflow comercial</span><h4>PromoAvatar3</h4><p>Três vídeos por público em vez de um: o bot escreve os textos e para para você aprovar.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/promoavatar3/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Workflow editorial</span><h4>GitBombando</h4><p>Todo dia, um reel com os 10 projetos que mais ganharam estrelas no GitHub, e dois carrosséis.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/gitbombando/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Workflow de dados</span><h4>EventosExtremosPub</h4><p>Alerta de tempo severo vira vídeo curto com mapa 3D, a partir de dados públicos.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/eventosextremospub/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Workflow audiovisual</span><h4>RefazVideo</h4><p>O agente refaz um vídeo de referência como explicativo seu, com prévia antes do avatar.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/refazvideo/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Motor de publicação</span><h4>YT-Pub-X3</h4><p>Fila única que publica no YouTube e agenda nas redes, nos horários de cada canal.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/yt-pub-x3/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Protocolo de execução</span><h4>Execução Longa</h4><p>O agente trabalha por horas sem perder o rumo: objetivo com prova de pronto, estado em arquivos, regras de parada.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/execucao-longa/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Protocolo de transferência</span><h4>Session Handoff</h4><p>Antes de limpar a conversa, o estado vai para um arquivo; numa conversa nova, a IA retoma lendo esse arquivo. Está no skillmanager3x.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/skillmanager3x/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Protocolo de espera</span><h4>Espera sem você</h4><p>Três jeitos de o trabalho longo seguir sozinho: vigia, fluxo com portão e fila que retoma.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/espera-sem-voce/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Serviço de monitoramento</span><h4>Vigia</h4><p>Programa sem IA que confere a cada 5 minutos e chama uma IA nova quando o trabalho fica pronto. Explicado no Espera sem você.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/espera-sem-voce/guia/#jeitos" target="_blank" rel="noopener">Ver o vigia →</a></article>
+    <article class="proj"><span class="dest">Serviço de auditoria</span><h4>Observador</h4><p>Transforma as execuções em números (falhas, custos, qualidade), sem opinião. É um dos agentes do LOOP-R.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/loop-r/guia/" target="_blank" rel="noopener">Ver no LOOP-R →</a></article>
+    <article class="proj"><span class="dest">Metodologia de conhecimento</span><h4>IA Cultivada</h4><p>Modelos são cultivados, não construídos. Como aplicar a ideia na vida pessoal, no seu assistente e nos negócios.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/iacultivada/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Serviço de análise</span><h4>Sistemas de melhorias</h4><p>O PDF não diz quais são; aqui ligamos ao Zelador, que confere as falhas de madrugada e junta as melhorias da semana para você decidir; o SIL Loop R transforma ocorrências em aprendizados revisáveis.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/zelador/" target="_blank" rel="noopener">Ver o Zelador →</a></article>
+    <article class="proj"><span class="dest">Motor experimental</span><h4>LOOP-R</h4><p>Executar, medir, propor, testar: só o que for comprovado entra na próxima versão, e há sempre botão de voltar.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/loop-r/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
+    <article class="proj"><span class="dest">Estratégia de evolução</span><h4>RSI</h4><p>Pesquisa verificada sobre a IA que melhora a IA: o que é real, o que é exagero e como aplicar com o LOOP-R.</p><a href="https://linnoff88-dev.github.io/arckhe-arckhe-core/rsi/guia/" target="_blank" rel="noopener">Ver o guia →</a></article>
   </div>
   <p class="kicker-s" style="margin-top:44px">A proposta inteira, em uma conta</p>
   <div class="numeros">
@@ -933,7 +932,7 @@
   <p class="frase" style="margin-top:22px"><strong>Centralizar o conhecimento. Distribuir a execução. Padronizar o controle. Compartilhar a evolução.</strong></p>
   <div class="pdf-card">
     <span class="ic" aria-hidden="true">📄</span>
-    <div><h3>O documento original</h3><p class="mut">"INEMA Core — Sistema Operacional de Agentes Cultivados", proposta de arquitetura em 11 páginas, com os diagramas, a estrutura de pastas e os exemplos de arquivos. <a href="../docs/inema-core-arquitetura.pdf" target="_blank" rel="noopener">Abrir o PDF</a>.</p></div>
+    <div><h3>O documento original</h3><p class="mut">"ARCKHÉ AI Core — Sistema Operacional de Agentes Cultivados", proposta de arquitetura em 11 páginas, com os diagramas, a estrutura de pastas e os exemplos de arquivos. <a href="../docs/arckhe-core-arquitetura.pdf" target="_blank" rel="noopener">Abrir o PDF</a>.</p></div>
   </div>
 </div></section>
 
@@ -956,7 +955,7 @@
     <div class="bloco">
       <h3>Ainda é proposta</h3>
       <ul class="lista">
-        <li><div><strong>O núcleo comum em si.</strong><span>"INEMA Core é uma proposta, não um sistema implementado", diz o PDF.</span></div></li>
+        <li><div><strong>O núcleo comum em si.</strong><span>"ARCKHÉ AI Core é uma proposta, não um sistema implementado", diz o PDF.</span></div></li>
         <li><div><strong>Os quatro perfis e os contratos de arquivo.</strong><span>São sugestões, para ajustar ao seu caso.</span></div></li>
         <li><div><strong>A conta dos 30% / 70%.</strong><span>Simulação estática, não medição.</span></div></li>
         <li><div><strong>A migração dos motores.</strong><span>A compatibilidade de cada um precisa ser testada antes.</span></div></li>
@@ -971,9 +970,9 @@
   <h2>Perguntas antes de começar</h2>
   <div class="faq">
     <details><summary>Preciso programar?</summary><p>Para pensar, não: a calculadora, as perguntas e o pedido bastam. Para montar, a sua IA escreve os arquivos e roda o teste com o seu sim.</p></details>
-    <details><summary>O INEMA Core já é um programa que eu instalo?</summary><p>Não. É uma proposta de arquitetura. O repositório traz o PDF, modelos de arquivos e um motor de exemplo para estudar o ciclo. Na INEMA, a ideia é usar o motor do INEMACCBOT.</p></details>
+    <details><summary>O ARCKHÉ AI Core já é um programa que eu instalo?</summary><p>Não. É uma proposta de arquitetura. O repositório traz o PDF, modelos de arquivos e um motor de exemplo para estudar o ciclo. Na ARCKHÉ AI, a ideia é usar o motor do INEMACCBOT.</p></details>
     <details><summary>Por que só quatro agentes?</summary><p>Porque o que muda de um trabalho para outro são as skills e as receitas, não o papel. Planejar, executar, verificar e cultivar cobrem tudo; o resto é competência que qualquer executor usa.</p></details>
-    <details><summary>Funciona com Claude e com Codex?</summary><p>Sim. O executor pode ser o Claude Code, o Codex ou outro compatível. Na INEMA, quem escolhe por etapa é o EngineBridge.</p></details>
+    <details><summary>Funciona com Claude e com Codex?</summary><p>Sim. O executor pode ser o Claude Code, o Codex ou outro compatível. Na ARCKHÉ AI, quem escolhe por etapa é o EngineBridge.</p></details>
     <details><summary>Custa alguma coisa?</summary><p>O guia e o repositório são grátis e abertos. As etapas com IA usam a sua assinatura; as etapas por script não gastam IA.</p></details>
     <details><summary>Tenho um projeto só. Serve para mim?</summary><p>Serve. Comece pelas regras gerais, pela pasta do trabalho com o estado salvo e por um arquivo de falhas. O resto entra quando houver o segundo fluxo.</p></details>
   </div>
@@ -982,7 +981,7 @@
 <!-- ========== FECHO ========== -->
 <section class="fecho"><div class="wrap">
   <h2>E você: qual das suas automações quebra mais, e por quê?</h2>
-  <p>Venha contar e ver outros guias grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <p>Venha contar e ver outros guias grátis no <a href="https://linnoff88-dev.github.io/arckhe-inema-core" target="_blank" rel="noopener">arckhe</a>, direto na internet.</p>
   <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
 </div></section>
 
@@ -990,10 +989,10 @@
 
 <footer><div class="wrap">
   <nav aria-label="Rodapé">
-    <span>INEMA Core · guia do INEMA</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="../docs/inema-core-arquitetura.pdf" target="_blank" rel="noopener">PDF</a>
-    <a href="https://github.com/inematds/inema-core" target="_blank" rel="noopener">GitHub</a>
+    <span>ARCKHÉ AI Core · guia do ARCKHÉ AI</span>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-inema-core" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="../docs/arckhe-core-arquitetura.pdf" target="_blank" rel="noopener">PDF</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-core" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Tema claro</button>
 </div></footer>
@@ -1001,7 +1000,7 @@
 <script>
 (function(){
   /* tema: sai do topo e vai para o rodapé */
-  var K='inema-core-theme', b=document.body, t=document.getElementById('tema');
+  var K='arckhe-core-theme', b=document.body, t=document.getElementById('tema');
   function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
   try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
   rot();

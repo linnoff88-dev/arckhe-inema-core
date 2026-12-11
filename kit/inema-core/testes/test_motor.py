@@ -22,7 +22,7 @@ def caso(nome, cond):
 
 
 def novo_kit():
-    d = Path(tempfile.mkdtemp(prefix="inema-core-"))
+    d = Path(tempfile.mkdtemp(prefix="arckhe-core-"))
     shutil.copytree(KIT, d / "k", ignore=shutil.ignore_patterns("trabalhos", "fila", "logs", "__pycache__"))
     return d / "k"
 

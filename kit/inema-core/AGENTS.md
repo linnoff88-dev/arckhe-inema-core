@@ -1,7 +1,7 @@
-# INEMA Core
+# ARCKHÉ AI Core
 
 Regras gerais para qualquer agente (Claude Code, Codex ou outro runtime) que trabalhe neste núcleo.
-Texto da proposta "INEMA Core — Sistema Operacional de Agentes Cultivados" (docs/inema-core-arquitetura.pdf), seção 5.
+Texto da proposta "ARCKHÉ AI Core — Sistema Operacional de Agentes Cultivados" (docs/arckhe-core-arquitetura.pdf), seção 5.
 
 ## Objetivo
 

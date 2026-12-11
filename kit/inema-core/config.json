@@ -4,5 +4,5 @@
   "observador_intervalo_min": 60,
   "executor_padrao": "claude",
   "executor_alternativo": "codex",
-  "nota": "Exemplo. Na INEMA, a escolha do executor por etapa é do EngineBridge (https://github.com/inematds/enginebridge)."
+  "nota": "Exemplo. Na ARCKHÉ AI, a escolha do executor por etapa é do EngineBridge (https://github.com/linnoff88-dev/enginebridge)."
 }

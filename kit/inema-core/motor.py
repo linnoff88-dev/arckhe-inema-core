@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""INEMA Core - motor central de EXEMPLO (didatico).
+"""ARCKHÉ AI Core - motor central de EXEMPLO (didatico).
 
 Mostra, em um arquivo so e sem dependencias, o laco do motor central da proposta:
 receber trabalho -> consultar workflow -> criar estado -> executar a proxima etapa ->
@@ -8,7 +8,7 @@ validar -> salvar checkpoint -> concluir ou continuar.
 Nao chama IA. Etapas "agente"/"verificador" param o trabalho com um CONTINUAR.md
 dizendo qual skill usar e qual arquivo entregar; quem executa (Claude Code, Codex...)
 faz a etapa e roda o motor de novo. Em producao, a proposta e usar o motor do
-inemaccbot (https://github.com/inematds/inemaccbot) em vez deste.
+inemaccbot (https://github.com/linnoff88-dev/inemaccbot) em vez deste.
 
 Uso:
   python3 motor.py novo <workflow> ["objetivo"]   cria trabalhos/job-NNNNNN e poe na fila
