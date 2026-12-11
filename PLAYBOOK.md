@@ -1,6 +1,6 @@
 # PLAYBOOK — ARCKHÉ AI Core da pasta vazia ao primeiro fluxo rodando
 
-Manual de implementação da proposta [ARCKHÉ AI Core](docs/arckhe-core-arquitetura.pdf). Entender: [guia](https://linnoff88-dev.github.io/arckhe-arckhe-core/arckhe-core/guia/). Kit pronto: [`kit/arckhe-core/`](kit/arckhe-core/).
+Manual de implementação da proposta [ARCKHÉ AI Core](docs/arckhe-core-arquitetura.pdf). Entender: [guia](https://linnoff88-dev.github.io/arckhe-inema-core/guia/). Kit pronto: [`kit/arckhe-core/`](kit/arckhe-core/).
 
 Quem faz: 🧠 você · ⚙️ script/timer · 🤖 Claude Code/Codex.
 
@@ -54,7 +54,7 @@ arckhe-core/
 
 ### Passo 1 — Criar a pasta a partir do kit ⚙️
 ```bash
-git clone https://github.com/linnoff88-dev/arckhe-core.git
+git clone https://github.com/linnoff88-dev/arckhe-inema-core.git
 cp -r arckhe-core/kit/arckhe-core ~/arckhe-core
 cd ~/arckhe-core && python3 testes/test_motor.py   # espera: TUDO OK (16 casos)
 ```
@@ -138,4 +138,4 @@ python3 testes/test_motor.py
 
 ## 6. Ir para produção na ARCKHÉ AI
 
-O `motor.py` daqui é didático. A proposta é aproveitar o motor do [inemaccbot](https://github.com/linnoff88-dev/inemaccbot) como núcleo operacional, o [EngineBridge](https://github.com/linnoff88-dev/enginebridge) para escolher o executor por etapa, o vigia do [espera-sem-voce](https://github.com/linnoff88-dev/espera-sem-voce) e a [execução longa](https://github.com/linnoff88-dev/execucao-longa) para continuidade. Comece pelo GitBombando (seção 18 do PDF) e teste a compatibilidade de cada motor antes de migrar.
+O `motor.py` daqui é didático. A proposta é aproveitar o motor do [inemaccbot](https://github.com/linnoff88-dev/arckhe-ccbot) como núcleo operacional, o [EngineBridge](https://github.com/linnoff88-dev/enginebridge) para escolher o executor por etapa, o vigia do [espera-sem-voce](https://github.com/linnoff88-dev/espera-sem-voce) e a [execução longa](https://github.com/linnoff88-dev/execucao-longa) para continuidade. Comece pelo GitBombando (seção 18 do PDF) e teste a compatibilidade de cada motor antes de migrar.
